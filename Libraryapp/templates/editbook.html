@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Book | Library Book Finder</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f")
+                        no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        /* Overlay glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+        }
+
+        /* Heading */
+        .main-title {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+            margin-bottom: 25px;
+            animation: slideDown 1s ease;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #f1f1f1;
+            margin-top: -10px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+        }
+
+        /* Buttons */
+        .btn-success {
+            border-radius: 30px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,.25);
+        }
+
+        .btn-light {
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* Card animation */
+        .card {
+            border-radius: 18px;
+            animation: slideUp 1s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <!-- 🔙 Back Button -->
+    <div class="mb-3">
+        <a href="{% url 'admin_home' %}" class="btn btn-light">
+            ← Back
+        </a>
+    </div>
+
+    <!-- 🌟 Main Heading -->
+    <h1 class="main-title">Library Book Finder</h1>
+    <p class="sub-title">Edit & manage your library collection professionally</p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-11 col-sm-12">
+
+            <div class="card shadow-lg glass">
+                <div class="card-header bg-primary text-white rounded-top">
+                    <h4 class="mb-0">✏️ Edit Book Details</h4>
+                </div>
+
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+                                <label>Book Name</label>
+                                <input type="text" name="book_name" class="form-control"
+                                       value="{{ book.book_name }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Author</label>
+                                <input type="text" name="author" class="form-control"
+                                       value="{{ book.author }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Genre</label>
+                                <input type="text" name="genre" class="form-control"
+                                       value="{{ book.genre }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>ISBN</label>
+                                <input type="text" name="isbn" class="form-control"
+                                       value="{{ book.isbn }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Publication Year</label>
+                                <input type="number" name="publication_year" class="form-control"
+                                       value="{{ book.publication_year }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Available Copies</label>
+                                <input type="number" name="available_copies" class="form-control"
+                                       value="{{ book.available_copies }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Book Price</label>
+                                <input type="number" name="book_price" class="form-control"
+                                       value="{{ book.book_price }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Status</label>
+                                <select name="status" class="form-select">
+                                    <option value="available" {% if book.status == 'available' %}selected{% endif %}>Available</option>
+                                    <option value="Not Available" {% if book.status == 'Not Available' %}selected{% endif %}>Not Available</option>
+                                    <option value="reserved" {% if book.status == 'reserved' %}selected{% endif %}>Reserved</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Change Image</label>
+                                <input type="file" name="image" class="form-control">
+                            </div>
+
+                            <div class="col-md-6">
+                                {% if book.image %}
+                                <label>Current Image</label><br>
+                                <img src="{{ book.image.url }}" height="130"
+                                     class="rounded shadow-sm mt-1">
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-success">
+                                Update Book
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

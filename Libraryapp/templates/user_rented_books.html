@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Rented Books</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        .back-btn button {
+            padding: 8px 18px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn button:hover {
+            background: #2e59d9;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #343a40;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fc;
+        }
+
+        tbody tr:hover {
+            background-color: #e2e6ea;
+            transform: scale(1.01);
+        }
+
+        .badge-taken {
+            background: #e74a3b;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .badge-returned {
+            background: #1cc88a;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .empty-row td {
+            padding: 20px;
+            font-weight: 500;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="back-btn">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+
+<div class="container">
+    <h2>My Rented Books</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book Name</th>
+                <th>Rented On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rent in rents %}
+            <tr>
+                <td>{{ rent.book.book_name }}</td>
+                <td>{{ rent.rented_on }}</td>
+                <td>
+                    {% if rent.status == 'taken' %}
+                        <span class="badge-taken">Taken</span>
+                    {% else %}
+                        <span class="badge-returned">Returned</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row">
+                <td colspan="3">You have not rented any books yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

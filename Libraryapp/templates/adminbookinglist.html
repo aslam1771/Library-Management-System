@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Booking List</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        .back-btn button {
+            padding: 8px 18px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn button:hover {
+            background: #2e59d9;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        thead {
+            background: #343a40;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fc;
+        }
+
+        tbody tr:hover {
+            background-color: #e2e6ea;
+            transform: scale(1.01);
+        }
+
+        .empty-row td {
+            padding: 20px;
+            font-weight: 500;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-btn">
+        <button onclick="window.history.back()">⬅ Back</button>
+    </div>
+
+    <div class="container">
+        <h2>Admin Booking List</h2>
+
+        <table>
+              <thead>
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Booked On</th>
+            <th>Book Name</th>
+            <th>Booking Date</th>
+        </tr>
+    </thead>
+      <tbody>
+{% for booking in bookings %}
+<tr>
+    <td>{{ booking.id }}</td>
+    <td>{{ booking.user.username }}</td>
+    <td>{{ booking.user.email }}</td>
+    <td>{{ booking.user.phone }}</td>
+    <td>{{ booking.user.address }}</td>
+    <td>{{ booking.booked_on }}</td>
+    <td>{{ booking.book.book_name }}</td>
+     <td>{{ booking.booking_date }}</td>
+</tr>
+{% empty %}
+<tr class="empty-row">
+    <td colspan="8">No bookings available.</td>
+</tr>
+{% endfor %}
+    </div>
+  </tbody>
+</body>
+</html>

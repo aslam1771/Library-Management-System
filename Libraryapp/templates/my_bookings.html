@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .back-btn {
+            margin: 20px;
+        }
+        .back-btn button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .back-btn button:hover {
+            background-color: #0056b3;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+        .card img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            margin-right: 20px;
+            border-radius: 5px;
+        }
+        .details {
+            flex: 1;
+        }
+        .details h3 {
+            margin: 0;
+        }
+        .status {
+            font-weight: bold;
+            color: green;
+        }
+        .no-booking {
+            text-align: center;
+            margin-top: 40px;
+            color: red;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="back-btn">
+    <button onclick="window.history.back()">⬅ Back</button>
+</div>
+
+<h2>My Bookings</h2>
+
+<div class="container">
+
+    {% if bookings %}
+        {% for booking in bookings %}
+            <div class="card">
+
+                {% if booking.book.image %}
+                    <img src="{{ booking.book.image.url }}" alt="Book Image">
+                {% else %}
+                    <img src="https://via.placeholder.com/120x160" alt="No Image">
+                {% endif %}
+
+                <div class="details">
+                    <h3>{{ booking.book.book_name }}</h3>
+                    <p><strong>Author:</strong> {{ booking.book.author }}</p>
+                    <p><strong>Genre:</strong> {{ booking.book.genre }}</p>
+                    <p><strong>Price:</strong> ₹ {{ booking.book.book_price }}</p>
+                      <p><strong>Date:</strong> ₹ {{ booking.booking_date}}</p>
+                   
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-booking">
+            You have not booked any books yet.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

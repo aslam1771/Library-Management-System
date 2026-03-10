@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* Reset & body */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #fff;
+}
+
+/* Header */
+.header {
+    background: #1a1a1a;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+.header h2 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 24px;
+}
+.logout-btn {
+    background: #1db954;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.logout-btn:hover {
+    background: #14a44d;
+}
+
+/* Content */
+.content {
+    padding: 40px 30px;
+    text-align: center;
+}
+.content h3 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.nav-buttons a {
+    display: inline-block;
+    background: #1f1f1f;
+    color: #fff;
+    padding: 18px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+.nav-buttons a:hover {
+    background: #1db954;
+    color: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.8);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .nav-buttons a {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>Admin Dashboard</h2>
+    <a href="/logout/" class="logout-btn">Logout</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <h3>Welcome, Admin</h3>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <a href="/add_books/">Add Books</a>
+        <a href="/userlist/">Manage Users</a>
+        <a href="/adminbooklist/">Manage Books</a>
+        <a href="/adminbookinglist/">Bookings</a>
+        <a href="/admin_rented_books/">Rented</a>
+        <a href="/feedback_list/">Feedback</a>
+    </div>
+</div>
+
+</body>
+</html>
